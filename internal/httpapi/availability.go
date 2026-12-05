@@ -21,6 +21,7 @@ func New(db *pgxpool.Pool) *API {
 
 func (api *API) Routes() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /admin/migrate", api.migrateDatabase)
 	mux.HandleFunc("GET /doctors/{id}/availability", api.getAvailability)
 	mux.HandleFunc("POST /appointments", api.createAppointment)
 	mux.HandleFunc("PATCH /appointments/{id}/cancel", api.cancelAppointment)
