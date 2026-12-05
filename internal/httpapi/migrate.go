@@ -4,7 +4,6 @@ import (
 	"crypto/subtle"
 	"net/http"
 	"os"
-	"strings"
 
 	"clinic-booking/migrations"
 )
@@ -34,6 +33,3 @@ func (api *API) migrateDatabase(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte("{\"status\":\"setup_completed\",\"doctors\":3,\"patients\":1,\"working_hours\":30}\n"))
 }
 
-// Keep strings imported for backwards-compatible trimming if query tokens
-// contain accidental surrounding whitespace.
-var _ = strings.TrimSpace
